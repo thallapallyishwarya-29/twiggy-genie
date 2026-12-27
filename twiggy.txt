@@ -1,0 +1,19 @@
+cnZO8j8iDgU60aMnfUh81AbWccxC3-B71EtuxAwb4BQ-token
+IoWFA2eHBI3cYSRJQPZWEg_lelPEp6zv-customer
+3-order
+ws7WFcQV8I-hBjv0coLtXR6ZkCN47Vm-conformation id
+4-orderid
+AQ.Ab8RN6KODUVyxd1kVRMRACzuWmqoeCBb-seRpbYQghLijrmzrw-api
+eRHa_F49ezd4VkW18Kujg-nj9Wm2YIxe7JByZZwuYPc
+-new
+rwV__NiwGbY2WZhvVkA3Rv8UB12YsPK3KXAawRJmawg
+-neww
+
+cd D:\project\twiggy-genie\backend
+.\venv\Scripts\Activate.ps1
+python -m uvicorn app.main:app --reload   backend
+
+
+
+cd D:\project\twiggy-genie\frontend
+npm run dev                              frontend
