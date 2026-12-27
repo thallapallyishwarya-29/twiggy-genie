@@ -1,3 +1,4 @@
+import os
 
 import secrets
 from contextlib import asynccontextmanager
@@ -13,7 +14,7 @@ from app.data_loader import (
     get_restaurant_by_id,
     get_dishes_by_restaurant
 )
-from app.database import get_db
+from app.database import Base, engine, get_db
 from app.user import User
 from app.models import UserProfile
 from app.auth import get_current_user
@@ -28,6 +29,10 @@ mcp_app = mcp.streamable_http_app()
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+
+    # Automatically create missing database tables.
+    Base.metadata.create_all(bind=engine)
+
     async with mcp.session_manager.run():
         yield
 
@@ -44,12 +49,19 @@ app = FastAPI(
 
 # ---------------- CORS CONFIGURATION ----------------
 
+allowed_origins = [
+    "http://localhost:5173",
+    "http://127.0.0.1:5173"
+]
+
+frontend_url = os.getenv("FRONTEND_URL", "").strip().rstrip("/")
+
+if frontend_url:
+    allowed_origins.append(frontend_url)
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "http://localhost:5173",
-        "http://127.0.0.1:5173"
-    ],
+    allow_origins=allowed_origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"]
